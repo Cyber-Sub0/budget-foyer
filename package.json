@@ -1,0 +1,19 @@
+{
+  "name": "budget-du-foyer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application locale de budget du foyer avec PostgreSQL",
+  "scripts": {
+    "start": "node server.js",
+    "format": "prettier --write public/index.html public/styles.css public/app.js server.js \"Budget du foyer.html\" README.md HEBERGEMENT_LINUX_MINT.md",
+    "format:check": "prettier --check public/index.html public/styles.css public/app.js server.js \"Budget du foyer.html\" README.md HEBERGEMENT_LINUX_MINT.md"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Budget du foyer</title>
+    <meta
+      name="claude:search"
+      content="Application minimaliste de budget du foyer pour mobile. On saisit à la main les recettes et dépenses, avec catégorie et note. La page calcule le solde, le taux d’épargne et la dépense moyenne par jour, suit des budgets par catégorie et compare le mois actif au précédent. Un journal des écritures se filtre par mois, année ou période, avec recherche. Réglages, export et import des données."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="card" id="status" role="status">
+      Connexion à la base de données…
+    </div>
+    <main hidden>
+      <div class="seg tabs">
+        <button id="t1" class="on">Budget</button
+        ><button id="t2">Journal</button><button id="t3">Réglages</button>
+      </div>
+
+      <div id="v1">
+        <div class="nav">
+          <button class="ic" id="prev" aria-label="Mois précédent">‹</button
+          ><b id="mois"></b
+          ><button class="ic" id="next" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="card">
+          <div class="mu">Solde du mois</div>
+          <div class="big" id="solde"></div>
+          <div class="row" style="margin-top: 8px">
+            <span class="in" id="tin"></span><span class="out" id="tout"></span>
+          </div>
+          <div class="mu" id="taux" style="margin-top: 6px"></div>
+        </div>
+        <div class="card" id="form">
+          <div class="seg">
+            <button id="bout" class="on">Sortie</button
+            ><button id="bin">Entrée</button>
+          </div>
+          <input
+            id="a"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="Montant"
+          />
+          <input id="l" type="text" placeholder="Libellé (ex. courses)" />
+          <input id="n" type="text" placeholder="Note (facultatif)" />
+          <div class="g2">
+            <select id="c" aria-label="Catégorie"></select
+            ><input id="d" type="date" aria-label="Date du mouvement" />
+          </div>
+          <button class="add" id="ok">Ajouter</button>
+          <button class="add ghost" id="cancel" hidden>
+            Annuler la modification
+          </button>
+        </div>
+        <h2>Dépenses par catégorie</h2>
+        <div class="card" id="cats"></div>
+        <h2>Comparaison avec <span id="pm"></span></h2>
+        <div class="card"><table id="cmp"></table></div>
+        <h2>Opérations du mois</h2>
+        <div class="card" id="list"></div>
+      </div>
+
+      <div id="v2" hidden>
+        <div class="card">
+          <select id="jm" aria-label="Période">
+            <option value="m">Un mois</option>
+            <option value="y">Une année</option>
+            <option value="p">Une période</option>
+          </select>
+          <div id="jmw"><input id="jv" type="month" aria-label="Mois" /></div>
+          <div id="jyw" hidden>
+            <input
+              id="jy"
+              type="number"
+              inputmode="numeric"
+              min="2000"
+              max="2100"
+              aria-label="Année"
+            />
+          </div>
+          <div id="jpw" class="g2" hidden>
+            <input id="ja" type="date" aria-label="Du" /><input
+              id="jb"
+              type="date"
+              aria-label="Au"
+            />
+          </div>
+          <div class="g2">
+            <input id="js" type="search" placeholder="Rechercher…" /><select
+              id="jt"
+              aria-label="Type"
+            >
+              <option value="">Tout</option>
+              <option value="in">Recettes</option>
+              <option value="out">Dépenses</option>
+            </select>
+          </div>
+          <div class="mu" id="jsum"></div>
+        </div>
+        <div class="card" id="jl"></div>
+      </div>
+
+      <div id="v3" hidden>
+        <div class="card">
+          <label for="cu">Devise (symbole affiché)</label
+          ><input id="cu" type="text" maxlength="6" />
+          <label for="co"
+            >Catégories de dépenses (séparées par des virgules)</label
+          ><input id="co" type="text" />
+          <label for="ci">Catégories de recettes</label
+          ><input id="ci" type="text" />
+        </div>
+        <h2>Budget mensuel par catégorie</h2>
+        <div class="card" id="bud"></div>
+        <h2>Données</h2>
+        <div class="card">
+          <textarea
+            id="dat"
+            placeholder="L’export apparaît ici. Pour importer, collez une sauvegarde JSON."
+          ></textarea>
+          <div class="g2">
+            <button class="add ghost" id="ej">Exporter JSON</button
+            ><button class="add ghost" id="ec">Exporter CSV</button>
+          </div>
+          <button class="add ghost" id="im">Importer (remplace tout)</button>
+          <div class="mu">
+            Données enregistrées dans la base PostgreSQL du foyer.
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="toast" id="toast" hidden>
+      <span id="tmsg"></span><button id="tu">Annuler</button>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
